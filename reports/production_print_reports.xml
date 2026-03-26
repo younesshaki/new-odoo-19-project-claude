@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Actions -->
+    <record id="report_production_sheet" model="ir.actions.report">
+        <field name="name">Production Sheet</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mrp_custom_print.production_sheet_template</field>
+        <field name="report_file">mrp_custom_print.production_sheet_template</field>
+    </record>
+
+    <record id="report_delivery_note" model="ir.actions.report">
+        <field name="name">Delivery Note</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mrp_custom_print.delivery_note_template</field>
+        <field name="report_file">mrp_custom_print.delivery_note_template</field>
+    </record>
+
+    <record id="report_product_label" model="ir.actions.report">
+        <field name="name">Product Label</field>
+        <field name="model">mrp.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mrp_custom_print.product_label_template</field>
+        <field name="report_file">mrp_custom_print.product_label_template</field>
+    </record>
+
+    <!-- Production Sheet Template -->
+    <template id="production_sheet_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center" style="margin-bottom:20px;">Production Sheet</h2>
+                    <table class="table table-bordered table-sm" style="font-size:11pt;">
+                        <thead>
+                            <tr>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">#</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">MO Reference</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Product</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Qty</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Priority</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="mo">
+                                <tr>
+                                    <td t-out="mo_index + 1"/>
+                                    <td t-out="mo.name"/>
+                                    <td t-out="mo.product_id.display_name"/>
+                                    <td t-out="mo.product_qty"/>
+                                    <td t-out="mo.priority or 'Normal'"/>
+                                    <td t-out="mo.state"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <p style="font-size:9pt;color:#666;">
+                        Total: <t t-out="len(docs)"/> orders
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Delivery Note Template -->
+    <template id="delivery_note_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center" style="margin-bottom:20px;">Delivery Note</h2>
+                    <table class="table table-bordered table-sm" style="font-size:11pt;">
+                        <thead>
+                            <tr>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">#</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Product</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">Qty</th>
+                                <th style="background-color:#343a40;color:#fff;-webkit-print-color-adjust:exact;">MO Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="mo">
+                                <tr>
+                                    <td t-out="mo_index + 1"/>
+                                    <td t-out="mo.product_id.display_name"/>
+                                    <td t-out="mo.product_qty"/>
+                                    <td t-out="mo.name"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Product Label Template -->
+    <template id="product_label_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center" style="margin-bottom:20px;">Product Labels</h2>
+                    <div class="row">
+                        <t t-foreach="docs" t-as="mo">
+                            <div class="col-6" style="margin-bottom:16px;">
+                                <div style="border:2px solid #000;border-radius:4px;padding:14px;min-height:100px;">
+                                    <div style="font-size:13pt;font-weight:bold;margin-bottom:6px;">
+                                        <t t-out="mo.product_id.display_name"/>
+                                    </div>
+                                    <div style="font-size:11pt;margin-bottom:4px;">
+                                        <strong>Qty:</strong> <t t-out="mo.product_qty"/>
+                                    </div>
+                                    <div style="font-size:9pt;color:#555;margin-top:6px;border-top:1px solid #ccc;padding-top:4px;">
+                                        MO: <t t-out="mo.name"/>
+                                    </div>
+                                    <t t-if="mo.priority == '1'">
+                                        <div style="margin-top:4px;">
+                                            <span style="background-color:#dc3545;color:#fff;padding:2px 8px;border-radius:3px;">
+                                                URGENT
+                                            </span>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

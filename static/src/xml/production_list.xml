@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Extend the standard ListRenderer template.
+        Replace the column header label for 'is_selected' with a checkbox
+        that triggers the select-all patch method defined in select_all_header.js
+    -->
+    <t t-inherit="web.ListRenderer" t-inherit-mode="extension">
+        <xpath expr="//span[@t-esc='column.label']" position="replace">
+            <t t-if="column.name === 'is_selected'">
+                <input
+                    type="checkbox"
+                    class="o_mrp_select_all"
+                    style="width:18px;height:18px;cursor:pointer;margin:0;"
+                    t-on-click.stop="onMrpSelectAll"
+                />
+            </t>
+            <t t-else="">
+                <span
+                    class="d-block min-w-0 text-truncate flex-grow-1 flex-shrink-1"
+                    t-att-class="isNumeric ? 'o_list_number_th' : ''"
+                    t-esc="column.label"
+                />
+            </t>
+        </xpath>
+    </t>
+</templates>

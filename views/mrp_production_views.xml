@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend the MO list view: add is_selected column + Print button -->
+    <record id="mrp_production_list_view_inherit" model="ir.ui.view">
+        <field name="name">mrp.production.list.inherit.print</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- Add is_selected as first column -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="is_selected" string="Sel" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action: open print wizard for single MO (from form view) -->
+    <record id="action_mrp_print_wizard" model="ir.actions.act_window">
+        <field name="name">Print Manufacturing Orders</field>
+        <field name="res_model">production.print.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Extend MO form view: add Print button in header -->
+    <record id="mrp_production_form_view_inherit_print" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.print</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[last()]" position="after">
+                <button name="action_open_print_wizard"
+                        string="Print"
+                        type="object"
+                        class="btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
