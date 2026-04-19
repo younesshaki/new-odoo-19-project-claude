@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_production_print_wizard,production.print.wizard,model_production_print_wizard,base.group_user,1,1,1,1
+access_production_daily_wizard,production.daily.wizard,model_production_daily_wizard,base.group_user,1,1,1,1

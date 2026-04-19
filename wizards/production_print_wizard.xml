@@ -4,7 +4,7 @@
         <field name="name">production.print.wizard.form</field>
         <field name="model">production.print.wizard</field>
         <field name="arch" type="xml">
-            <form string="Print Options">
+            <form string="Print Options" class="o_mrp_custom_form">
                 <sheet>
                     <group>
                         <field name="production_sheet"/>

@@ -1,0 +1,19 @@
+/* MRP Custom Print - Global checkbox size standardization
+   All checkboxes in this module match the standard Bootstrap form-check-input size (1em).
+*/
+
+/* Boolean field checkboxes in wizard forms (production_sheet, delivery_note, etc.) */
+.o_mrp_custom_form .o-checkbox .form-check-input[type="checkbox"] {
+    width: 1em !important;
+    height: 1em !important;
+    border-radius: 3px !important;
+}
+
+/* Select-all header and row checkboxes — identical styling */
+.o_mrp_select_all,
+.o_cidmo_select_all,
+td[name="is_selected"] .form-check-input[type="checkbox"] {
+    width: 1em !important;
+    height: 1em !important;
+    border-radius: 3px !important;
+}

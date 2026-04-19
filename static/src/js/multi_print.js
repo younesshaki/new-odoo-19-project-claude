@@ -3,29 +3,30 @@
 import { registry } from "@web/core/registry";
 
 /**
- * Downloads a PDF report URL using a hidden anchor tag.
- * This avoids popup blockers that would block window.open().
+ * Client action that downloads multiple PDF reports in sequence using
+ * Odoo's native report action handler.
+ *
+ * For single reports, the wizard returns ir.actions.report directly,
+ * so this client action only fires when multiple report types are
+ * selected (e.g. Production Sheet + Delivery Note + Product Label).
+ *
+ * Each report is dispatched via env.services.action.doAction() which
+ * handles wkhtmltopdf checking, UI blocking, and the actual download
+ * through /report/download — the same path Odoo uses everywhere.
  */
-function downloadUrl(url) {
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = '';
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-}
-
 async function mrpMultiPrint(env, action) {
-    const urls = (action.params && action.params.report_urls) || [];
-    if (!urls.length) return;
+    const reports = (action.params && action.params.report_actions) || [];
+    if (!reports.length) return;
 
-    for (let i = 0; i < urls.length; i++) {
-        if (i > 0) {
-            // Stagger downloads so the browser doesn't block them
-            await new Promise(resolve => setTimeout(resolve, 1500));
-        }
-        downloadUrl(urls[i]);
+    for (const r of reports) {
+        await env.services.action.doAction({
+            type: "ir.actions.report",
+            report_type: r.report_type,
+            report_name: r.report_name,
+            context: {
+                active_ids: r.active_ids,
+            },
+        });
     }
 }
 

@@ -4,10 +4,6 @@ import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
 import { useService } from "@web/core/utils/hooks";
 
-/**
- * Patches the ListRenderer to handle a "select all" checkbox
- * in the is_selected column header.
- */
 patch(ListRenderer.prototype, {
     setup() {
         super.setup(...arguments);
@@ -28,8 +24,14 @@ patch(ListRenderer.prototype, {
             [ids, { is_selected: checked }]
         );
 
-        // Reload the list to reflect the change
-        await this.props.list.model.load();
+        // Clear cached records so load() re-fetches from server
+        const cache = this.props.list._cache;
+        if (cache) {
+            for (const id of ids) {
+                delete cache[id];
+            }
+        }
+        await this.props.list.load();
         this.props.list.model.notify();
     },
 });

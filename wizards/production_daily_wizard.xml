@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_production_daily_wizard_form" model="ir.ui.view">
+        <field name="name">production.daily.wizard.form</field>
+        <field name="model">production.daily.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Production Daily Details" class="o_mrp_custom_form">
+                <header>
+                    <button name="action_print_selected"
+                            type="object"
+                            string="Print Selected"
+                            class="btn-primary"
+                            invisible="not generated"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <button name="action_generate"
+                                    type="object"
+                                    string="Generate"
+                                    class="btn-primary"/>
+                        </group>
+                        <field name="generated" invisible="1"/>
+                    </group>
+                    <group invisible="not generated">
+                        <field name="production_ids" nolabel="1" colspan="2">
+                            <list editable="bottom" create="false" delete="false">
+                                <field name="is_selected" string="Sel"/>
+                                <field name="name" string="MO Reference" readonly="1"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="product_qty" readonly="1"/>
+                                <field name="state" readonly="1"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_production_daily_wizard" model="ir.actions.act_window">
+        <field name="name">Production Daily Details</field>
+        <field name="res_model">production.daily.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_production_daily_wizard"
+              name="Production Daily Details"
+              parent="mrp.menu_mrp_root"
+              action="action_production_daily_wizard"
+              sequence="11"/>
+</odoo>

@@ -29,17 +29,18 @@ class ProductionPrintWizard(models.TransientModel):
         if not report_xmlids:
             return False
 
-        report_urls = []
-        ids_str = ','.join(str(i) for i in self.production_ids.ids)
+        report_actions = []
         for xmlid in report_xmlids:
             report = self.env.ref(xmlid)
-            url = '/report/pdf/%s/%s' % (report.report_name, ids_str)
-            report_urls.append(url)
+            for mo_id in self.production_ids.ids:
+                report_actions.append({
+                    'report_name': report.report_name,
+                    'report_type': report.report_type,
+                    'active_ids': [mo_id],
+                })
 
         return {
             'type': 'ir.actions.client',
             'tag': 'mrp_multi_print',
-            'params': {
-                'report_urls': report_urls,
-            },
+            'params': {'report_actions': report_actions},
         }
